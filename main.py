@@ -12,7 +12,8 @@ from heapq import heapify, heappop
 # same width makes byte order equal numeric order.
 
 name = os.listdir('/input')[0]
-toks = open('/input/' + name, 'rb').read().split()
+data = open('/input/' + name, 'rb').read()
+toks = data.split()
 n = int(toks[0])
 m = int(toks[1])
 
@@ -48,9 +49,11 @@ if m > 20 * n:
             total += int(wt[i])
             taken += 1
 else:
-    wt = toks[4::3]
-    ml = max(map(len, wt), default=0)
-    if ml <= 4:
+    # Short-weight route when the file averages under 14 bytes per edge
+    # (both routes are exact for any input; this only picks the faster one).
+    if len(data) < 14 * m:
+        wt = toks[4::3]
+        ml = max(map(len, wt), default=0)
         us = list(map(int, toks[2::3]))
         vs = list(map(int, toks[3::3]))
         padded = [w.rjust(ml, b'0') for w in wt]
